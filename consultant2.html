@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Technology Consulting — Secure. Scalable. Strategic.</title>
+  <meta name="description" content="Apex Technology Consulting partners with enterprises to modernize platforms, secure systems, and accelerate product delivery through engineering excellence.">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#071028;
+      --glass: rgba(255,255,255,0.03);
+      --accent:#7c3aed;
+      --accent-2:#06b6d4;
+      --muted:rgba(255,255,255,0.65);
+      --glass-2: rgba(255,255,255,0.02);
+      --success:#10b981;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    html,body{height:100%;}
+    body{
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(124,58,237,0.08), transparent), radial-gradient(1000px 400px at 90% 90%, rgba(6,182,212,0.06), transparent), var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Utility helpers */
+    .muted{color:var(--muted)}
+    .subtle{color:rgba(230,238,248,0.85)}
+
+    /* Header */
+    .navbar-brand strong{letter-spacing:0.6px;color:#fff}
+    .site-logo{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .nav-link{color:rgba(230,238,248,0.85)}
+
+    /* Hero */
+    .hero{
+      padding:5.5rem 0 4rem 0;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.02));
+    }
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);box-shadow:0 12px 40px rgba(2,6,23,0.7)}
+
+    /* Services grid */
+    .feature-icon{width:56px;height:56px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+
+    /* Features */
+    .card-glow{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));border:1px solid rgba(255,255,255,0.03)}
+
+    /* Pricing */
+    .pricing-badge{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:.35rem .6rem;border-radius:999px;color:#fff;font-weight:700}
+
+    /* Footer */
+    footer{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:3.5rem 0}
+
+    /* Animations */
+    .slide-up{opacity:0;transform:translateY(18px);animation:slideUp .6s forwards}
+    @keyframes slideUp{to{opacity:1;transform:none}}
+
+    /* Accessibility */
+    a:focus, button:focus, input:focus{outline:3px solid rgba(124,58,237,0.18);outline-offset:2px}
+
+    /* Large code block style for tech docs */
+    pre.code-block{background:#041324;border-radius:8px;padding:1rem;color:#cfe9ff;overflow:auto}
+
+    /* Responsive small tweaks */
+    @media (max-width:767px){
+      .hero{padding:3rem 0}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-transparent py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <div class="site-logo me-2">A</div>
+      <div>
+        <strong>Apex</strong>
+        <div class="small muted" style="font-size:.65rem">Technology Consulting</div>
+      </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+        <li class="nav-item"><a class="nav-link" href="#insights">Insights</a></li>
+        <li class="nav-item ms-3"><a class="btn btn-outline-light" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold mb-3">Engineering-first consultancy for mission-critical platforms</h1>
+        <p class="lead muted mb-4">We design secure, high-performance systems and help teams ship faster with predictable, measurable outcomes.</p>
+
+        <div class="d-flex gap-2 flex-wrap mb-4">
+          <a href="#contact" class="btn btn-lg btn-primary">Talk to an expert</a>
+          <a href="#work" class="btn btn-lg btn-outline-light">Explore work</a>
+        </div>
+
+        <div class="small muted d-flex gap-3">
+          <div><strong>300+</strong> apps modernized</div>
+          <div><strong>4.8/5</strong> client satisfaction</div>
+          <div><strong>99.95%</strong> SLA options</div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 mt-4 mt-lg-0">
+        <div class="card hero-card p-4 card-glow">
+          <div class="d-flex align-items-start">
+            <div class="me-3">
+              <div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">APX</div>
+            </div>
+            <div class="flex-grow-1">
+              <h5 class="mb-1">Free readiness assessment</h5>
+              <p class="muted small mb-2">A short diagnostic that surfaces top risks, quick wins, and an actionable next-step plan.</p>
+
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="small muted">Time</div>
+                  <strong>30 mins</strong>
+                </div>
+                <div class="col-6 text-end">
+                  <div class="small muted">Deliverable</div>
+                  <strong>Actionable brief</strong>
+                </div>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <a class="btn btn-sm btn-light" href="#contact">Book assessment</a>
+                <a class="btn btn-sm btn-outline-light" href="#insights">See playbook</a>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-3" style="border-color:rgba(255,255,255,0.04)">
+
+          <div class="small muted">Recent activity</div>
+          <ul class="list-unstyled small mt-2 mb-0">
+            <li>Completed zero-trust design for a healthcare network</li>
+            <li>Delivered platform reliability improvements for a payments firm</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="services" class="py-6">
+  <div class="container">
+    <div class="row align-items-center mb-4">
+      <div class="col-md-8">
+        <h2 class="fw-bold">What we do</h2>
+        <p class="muted mb-0">Technical services focused on engineering outcomes — not buzzwords. We align teams, architecture, and operations.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a class="btn btn-outline-light" href="#solutions">View solutions</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100 card-glow">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon" style="background:linear-gradient(135deg,var(--accent),#5b21b6)">C</div>
+            <div>
+              <h5 class="mb-1">Cloud & Infrastructure</h5>
+              <p class="small muted mb-2">Multi-account strategy, infra-as-code, cost optimization, and scalable networking.</p>
+              <a class="small text-decoration-underline" href="#work">View example →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100 card-glow">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon" style="background:var(--success)">S</div>
+            <div>
+              <h5 class="mb-1">Security & Resilience</h5>
+              <p class="small muted mb-2">Threat modeling, incident readiness, SaaS security, and compliance automation.</p>
+              <a class="small text-decoration-underline" href="#contact">Learn more →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100 card-glow">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon" style="background:linear-gradient(135deg,#0ea5a4,#06b6d4)">D</div>
+            <div>
+              <h5 class="mb-1">Data Platforms</h5>
+              <p class="small muted mb-2">Event-driven pipelines, observability for data, and governed feature stores for ML.</p>
+              <a class="small text-decoration-underline" href="#insights">Read →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100 card-glow">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon" style="background:linear-gradient(135deg,#ef4444,#f97316)">M</div>
+            <div>
+              <h5 class="mb-1">Modernization & DevEx</h5>
+              <p class="small muted mb-2">Modularization, platform engineering, and developer experience improvements.</p>
+              <a class="small text-decoration-underline" href="#work">Case study →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100 card-glow">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon" style="background:linear-gradient(135deg,#06b6d4,#7c3aed)">A</div>
+            <div>
+              <h5 class="mb-1">Advisory & Strategy</h5>
+              <p class="small muted mb-2">Executive roadmaps, vendor selection, and resilient operating models for growth.</p>
+              <a class="small text-decoration-underline" href="#contact">Talk to advisors →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100 card-glow">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon" style="background:#374151">T</div>
+            <div>
+              <h5 class="mb-1">Technology Due Diligence</h5>
+              <p class="small muted mb-2">Technical audits for M&A, platform risk analysis, and remediation plans.</p>
+              <a class="small text-decoration-underline" href="#">Download template →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS & WORK -->
+<section id="solutions" class="py-6 bg-gradient">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <h2 class="fw-bold">Solutions & Selected work</h2>
+        <p class="muted mb-0">Thoughtful solutions built and validated in production for complex organizations.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a class="btn btn-outline-light" href="#work">See all projects</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card p-4 h-100 card-glow">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <h5 class="mb-1">Payments Platform Resilience</h5>
+              <p class="small muted mb-2">Re-architected a payments processing pipeline to increase throughput and reduce latency under peak load.</p>
+              <ul class="small muted">
+                <li>Throughput increased 3×</li>
+                <li>Latency 40% lower at p99</li>
+                <li>Improved observability and alerting</li>
+              </ul>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <span class="pricing-badge">Core Platform</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card p-4 h-100 card-glow">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <h5 class="mb-1">Healthcare Data Lake & Governance</h5>
+              <p class="small muted mb-2">Built a compliant data lake with automated lineage, RBAC, and patient data protections.</p>
+              <ul class="small muted">
+                <li>HIPAA-aligned controls</li>
+                <li>Automated evidence collection</li>
+                <li>Role-based access across pipelines</li>
+              </ul>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <span class="pricing-badge">Data Platform</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL PLAYBOOK / CODE SNIPPET -->
+<section class="py-6">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <h3 class="fw-bold">Technical playbook — blue/green cutover checklist</h3>
+        <p class="muted">A concise checklist our engineers use to perform low-risk platform cutovers.</p>
+
+        <div class="card p-3 card-glow">
+          <ol class="mb-0 small">
+            <li>Validate infra-as-code diff and drift detection</li>
+            <li>Provision parallel environment (green) matching prod configurations</li>
+            <li>Smoke-test traffic and key transactions (synthetic checks)</li>
+            <li>Incremental traffic shift with progressive traffic percentages (canary)</li>
+            <li>Monitoring: Latency, errors, and business KPIs during traffic shift</li>
+            <li>Rollback plan and runbook validated and rehearsed</li>
+            <li>Cut final traffic, decommission legacy (blue) environment</li>
+          </ol>
+        </div>
+
+        <div class="mt-3">
+          <pre class="code-block" aria-label="Example IaC snippet"><code>// Example: minimalized Terraform snippet showing a blue/green ALB listener shift
+resource "aws_lb_listener" "blue" {
+  load_balancer_arn = aws_lb.app.arn
+  port              = 80
+  default_action {
+    type = "forward"
+    target_group_arn = aws_lb_target_group.blue.arn
+  }
+}
+
+resource "aws_lb_listener" "green" {
+  load_balancer_arn = aws_lb.app.arn
+  port              = 80
+  default_action {
+    type = "forward"
+    target_group_arn = aws_lb_target_group.green.arn
+  }
+}
+
+// Traffic is shifted via weighted target group rules or an external traffic manager.
+</code></pre>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card p-3 h-100">
+          <h6 class="mb-2">Downloadables</h6>
+          <p class="small muted mb-2">Helpful templates and runbooks to accelerate your delivery.</p>
+          <ul class="small">
+            <li>Cutover checklist (PDF)</li>
+            <li>Incident response playbook (DOCX)</li>
+            <li>Security questionnaire (XLS)</li>
+          </ul>
+          <a class="btn btn-outline-light btn-sm mt-2" href="#">Download assets</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS / BLOG -->
+<section id="insights" class="py-6 bg-white" style="color:#06152a">
+  <div class="container">
+    <div class="row mb-4 align-items-center">
+      <div class="col-md-8">
+        <h2 class="fw-bold">Insights & Playbooks</h2>
+        <p class="muted mb-0">Deep technical writing from our engineering leads on performance, security, and architecture.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a class="btn btn-outline-primary" href="#">Subscribe</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-3 h-100">
+          <h5>Reliable observability for distributed systems</h5>
+          <p class="small muted mb-2">How to design traces, metrics, and logs to reduce MTTR.</p>
+          <a class="small" href="#">Read →</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-3 h-100">
+          <h5>Cost-aware architecture patterns</h5>
+          <p class="small muted mb-2">Design choices that balance cost and performance at scale.</p>
+          <a class="small" href="#">Read →</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-3 h-100">
+          <h5>Implementing zero-trust for internal apps</h5>
+          <p class="small muted mb-2">A practical guide to identity, policy, and segmentation.</p>
+          <a class="small" href="#">Read →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS & LOGOS -->
+<section class="py-6">
+  <div class="container">
+    <h3 class="fw-bold mb-3">Trusted by teams that build at scale</h3>
+
+    <div class="row g-3 align-items-center mb-4">
+      <div class="col-6 col-md-3 text-center">
+        <img src="images/photo-1624797432677-6f803a98acb3.avif" alt="client logo" class="img-fluid">
+      </div>
+      <div class="col-6 col-md-3 text-center">
+        <img src="images/istockphoto-2165425195-612x612.webp" alt="client logo" class="img-fluid">
+      </div>
+      <div class="col-6 col-md-3 text-center">
+        <img src="images/istockphoto-2218333101-612x612.webp" alt="client logo" class="img-fluid">
+      </div>
+      <div class="col-6 col-md-3 text-center">
+        <img src="images/photo-1541535881962-3bb380b08458.avif" alt="client logo" class="img-fluid" width="100px">
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card p-3 h-100">
+          <p class="mb-1">"Apex rebuilt our platform in under six months — throughput doubled and our engineering team learned sustainable practices for the future."</p>
+          <div class="d-flex align-items-center mt-3">
+            <img src="images/photo-1541535881962-3bb380b08458.avif" alt="avatar" class="rounded-circle me-2" width="40px">
+            <div class="small">
+              <strong>VP Engineering, Payments</strong>
+              <div class="muted small">"Fast, thorough, and technically excellent."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-3 h-100">
+          <p class="mb-1">"Their security program and automation saved us weeks during compliance cycles."</p>
+          <div class="d-flex align-items-center mt-3">
+            <img src="images/photo-1624797432677-6f803a98acb3.avif" alt="avatar" class="rounded-circle me-2" width="40px">
+            <div class="small">
+              <strong>Head of Security, HealthTech</strong>
+              <div class="muted small">"Practical and effective."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / ENGAGEMENT MODELS -->
+<section id="pricing" class="py-6 bg-gradient">
+  <div class="container">
+    <div class="row align-items-center mb-4">
+      <div class="col-md-8">
+        <h2 class="fw-bold">Engagement models</h2>
+        <p class="muted mb-0">Select an approach that works for your timeline and governance requirements.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a class="btn btn-outline-light" href="#contact">Request proposal</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h5>Rapid Advisory Sprint</h5>
+          <p class="small muted">4-week engagement to identify top risks and a prioritized 90-day plan.</p>
+          <div class="mt-2"><strong>450k</strong></div>
+          <div class="mt-3"><a class="btn btn-sm btn-light" href="#contact">Book sprint</a></div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 h-100 border border-white/10">
+          <h5>Project Delivery</h5>
+          <p class="small muted">Fixed-scope delivery with milestones, testing, and knowledge transfer.</p>
+          <div class="mt-2"><strong>From 300k</strong></div>
+          <div class="mt-3"><a class="btn btn-sm btn-outline-light" href="#contact">Start project</a></div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 h-100">
+          <h5>Managed Platform</h5>
+          <p class="small muted">Ongoing platform engineering, SRE, and security operations — custom SLA.</p>
+          <div class="mt-2"><strong>Custom pricing</strong></div>
+          <div class="mt-3"><a class="btn btn-sm btn-light" href="#contact">Contact sales</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-6 bg-white" style="color:#06152a">
+  <div class="container">
+    <h3 class="fw-bold">Frequently asked questions</h3>
+    <div class="row g-3 mt-3">
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6>How long are typical engagements?</h6>
+          <p class="small muted mb-0">Advisory sprints: 2–6 weeks. Project deliveries: 2–6 months. Managed: ongoing.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6>Do you sign NDAs?</h6>
+          <p class="small muted mb-0">Yes — we sign NDAs and can accommodate stricter contractual needs for regulated industries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-6">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2 class="fw-bold">Let's evaluate your platform</h2>
+        <p class="muted">Describe your priorities and we'll propose the most pragmatic next step.</p>
+
+        <form id="mainContact" class="needs-validation" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="fullname" class="form-label small">Full name</label>
+              <input type="text" id="fullname" class="form-control form-control-lg" required>
+              <div class="invalid-feedback">What's your name?</div>
+            </div>
+            <div class="col-md-6">
+              <label for="companyName" class="form-label small">Company</label>
+              <input type="text" id="companyName" class="form-control form-control-lg">
+            </div>
+            <div class="col-md-6">
+              <label for="emailAddr" class="form-label small">Email</label>
+              <input type="email" id="emailAddr" class="form-control form-control-lg" required>
+              <div class="invalid-feedback">Please provide a valid email.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="phone" class="form-label small">Phone</label>
+              <input type="tel" id="phone" class="form-control form-control-lg">
+            </div>
+            <div class="col-12">
+              <label for="projectDesc" class="form-label small">Short description</label>
+              <textarea id="projectDesc" class="form-control" rows="5" required></textarea>
+              <div class="invalid-feedback">Tell us a few details about the scope.</div>
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary btn-lg" type="submit">Send request</button>
+              <button class="btn btn-outline-light btn-lg" type="reset">Reset</button>
+            </div>
+          </div>
+
+          <div id="contactResp" class="mt-3" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card p-4 h-100">
+          <h6>Contact info</h6>
+          <p class="small muted mb-1">Email</p>
+          <p><a href="mailto:olatunjiopeyemi3245@gmail.com">olatunjiopeyemi3245@gmail.com</a></p>
+
+          <p class="small muted mb-1">Office</p>
+          <p>18 ololade street <br>fagba, lagos</p>
+
+          <hr>
+
+          <h6>Office hours</h6>
+          <p class="small muted mb-0">Mon–Fri: 9am–6pm PT</p>
+
+          <div class="mt-3">
+            <a class="btn btn-outline-light btn-sm" href="#">Careers</a>
+            <a class="btn btn-outline-primary btn-sm ms-2" href="#">Book meeting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-4">
+        <h6 class="fw-bold">Apex Technology</h6>
+        <p class="small muted mb-0">Engineering-led consulting focused on resilient and secure platforms.</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <small class="muted">© <span id="currentYear"></span> Apex Technology</small>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <a class="muted small me-3" href="#">Privacy</a>
+        <a class="muted small" href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script>
+  (function(){
+    'use strict';
+
+    // Footer year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Smooth scrolling for internal anchors
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var href = this.getAttribute('href');
+        if(href.length > 1){
+          var el = document.querySelector(href);
+          if(el){
+            e.preventDefault();
+            el.scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        }
+      });
+    });
+
+    // Form handling with fake submit simulation
+    var mainForm = document.getElementById('mainContact');
+    var resp = document.getElementById('contactResp');
+    mainForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!mainForm.checkValidity()){
+        mainForm.classList.add('was-validated');
+        resp.innerHTML = '<div class="alert alert-danger small">Please fix form errors.</div>';
+        return;
+      }
+
+      var submit = mainForm.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      submit.innerHTML = 'Sending...';
+
+      setTimeout(function(){
+        submit.disabled = false;
+        submit.innerHTML = 'Send request';
+        mainForm.reset();
+        mainForm.classList.remove('was-validated');
+        resp.innerHTML = '<div class="alert alert-success small">Thanks — we\'ll be in touch within one business day.</div>';
+      }, 1100);
+    });
+
+    // Tiny analytics (stub)
+    window.apexAnalytics = window.apexAnalytics || [];
+    function track(ev, data){ window.apexAnalytics.push({ev:ev, data:data, ts:Date.now()}); }
+    track('page_view', {path: location.pathname});
+
+    // Keyboard shortcut to toggle dark-mode demo (for demo purposes)
+    document.addEventListener('keydown', function(e){
+      if(e.altKey && e.key === 'd'){
+        document.body.classList.toggle('demo-dark');
+        alert('Toggled demo class (visual only)');
+      }
+    });
+
+  })();
+</script>
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Apex Technology Consulting",
+  "url": "https://apex.example",
+  "logo": "https://apex.example/logo.png",
+  "sameAs": [],
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "email": "hello@apex.example",
+    "telephone": "+1-555-555-5555",
+    "contactType": "customer support",
+    "areaServed": "US"
+  }]
+}
+</script>
+
+</body>
+</html>

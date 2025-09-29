@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IT Consultant Portal — Mini Apps & Toolkit</title>
+  <meta name="description" content="Sophisticated single-file IT consultant webpage with embedded mini apps: Calculator, To-Do, Markdown Preview, JSON Formatter, Network Tools, Pomodoro, CLI Playground and Notes." />
+  <style>
+    /* ======================================================
+       Global styles — modern, accessible, professional
+       ====================================================== */
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* violet */
+      --accent-2:#06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      --maxw:1200px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+      color-scheme: dark;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, rgba(7,10,15,1) 0%, rgba(12,16,22,1) 100%);
+      color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:24px; box-sizing:border-box;
+      display:flex; justify-content:center;
+    }
+
+    .container{
+      width:100%; max-width:var(--maxw);
+      display:grid; grid-template-columns: 320px 1fr 360px; gap:20px;
+    }
+
+    header{
+      grid-column:1/-1; display:flex; align-items:center; gap:16px;
+      margin-bottom:6px;
+    }
+
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; box-shadow:0 6px 18px rgba(12,12,20,0.6);
+    }
+    .title{font-size:20px; font-weight:700; letter-spacing:0.2px}
+    .subtitle{color:var(--muted); font-size:13px}
+
+    nav.card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius); padding:14px; box-shadow:0 6px 18px rgba(6,7,12,0.6);
+      height:100%; overflow:auto;
+    }
+
+    .nav-list{display:flex; flex-direction:column; gap:8px}
+    .nav-item{display:flex; gap:12px; align-items:center; padding:10px; border-radius:10px; cursor:pointer;}
+    .nav-item:hover{background:rgba(255,255,255,0.02)}
+    .nav-item.active{background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06)); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.02)}
+    .nav-item span{font-weight:600}
+
+    main{background:transparent; overflow:auto;}
+    .workspace{
+      border-radius:var(--radius); padding:18px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      min-height:76vh; box-shadow:0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    .panel{background:var(--card); padding:12px; border-radius:10px; margin-bottom:16px}
+    h2{margin:0 0 8px 0}
+    .tools-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+
+    /* Input / control styles */
+    input,textarea,select,button{
+      font-family:inherit; color:inherit; background:transparent; border:1px solid rgba(255,255,255,0.04); padding:8px 10px; border-radius:8px; outline:none;
+    }
+    input:focus,textarea:focus,select:focus{box-shadow:0 4px 20px rgba(124,58,237,0.12); border-color:rgba(124,58,237,0.4)}
+    .muted{color:var(--muted); font-size:13px}
+
+    /* Right column */
+    .sidebar-right{display:flex; flex-direction:column; gap:12px}
+    .small{font-size:13px}
+
+    /* Utility */
+    .row{display:flex; gap:12px; align-items:center}
+    .space{flex:1}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; padding:8px 12px; border-radius:10px; border:none; cursor:pointer}
+    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,0.04)}
+
+    /* App-specific styles */
+    .calculator{display:grid; grid-template-columns: repeat(4,1fr); gap:8px}
+    .calc-display{grid-column:1/-1; background:rgba(0,0,0,0.2); padding:12px; border-radius:8px; font-family:var(--mono); font-size:20px; text-align:right}
+    .calc-key{padding:12px; border-radius:8px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); text-align:center; cursor:pointer; user-select:none}
+    .calc-key.operator{background:rgba(124,58,237,0.12)}
+
+    .todo-list{display:flex; flex-direction:column; gap:8px}
+    .todo-item{display:flex; gap:8px; align-items:center; padding:8px; border-radius:8px}
+    .todo-check{width:18px; height:18px; border-radius:4px}
+
+    .markdown-area, .json-area{height:260px; width:100%; resize:vertical}
+    .preview{background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); padding:12px; border-radius:8px; min-height:260px; overflow:auto}
+
+    /* CLI playground */
+    .cli{background:#04060a; border:1px solid rgba(255,255,255,0.03); padding:12px; border-radius:8px; font-family:var(--mono); font-size:13px}
+    .cli-output{height:220px; overflow:auto; white-space:pre-wrap}
+    .cli-input{width:100%;}
+
+    footer{grid-column:1/-1; margin-top:12px; display:flex; justify-content:space-between; color:var(--muted); font-size:13px}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .container{grid-template-columns: 1fr;}
+      header{flex-direction:column; align-items:flex-start}
+      .sidebar-right{flex-direction:row; gap:8px; overflow:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="application">
+    <header>
+      <div class="brand">
+        <div class="logo">IT</div>
+        <div>
+          <div class="title">IT Consultant Portal</div>
+          <div class="subtitle">Toolkit · Demos · Mini apps · Client-ready UI</div>
+        </div>
+      </div>
+      <div class="space"></div>
+      <div class="muted small">Local demo — single file. Use for prototypes or client demos.</div>
+    </header>
+
+    <!-- Left nav -->
+    <nav class="card" aria-label="Tool Navigation">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong>Tools</strong>
+        <button class="btn ghost" id="resetState">Reset</button>
+      </div>
+      <div class="nav-list" id="navList">
+        <div class="nav-item active" data-target="dashboard"><span>Overview</span></div>
+        <div class="nav-item" data-target="calculator"><span>Calculator</span></div>
+        <div class="nav-item" data-target="todo"><span>To‑Do / Tasks</span></div>
+        <div class="nav-item" data-target="markdown"><span>Markdown Notes</span></div>
+        <div class="nav-item" data-target="json"><span>JSON Formatter</span></div>
+        <div class="nav-item" data-target="cli"><span>CLI Playground</span></div>
+        <div class="nav-item" data-target="pomodoro"><span>Pomodoro</span></div>
+        <div class="nav-item" data-target="network"><span>Network Tools (sim)</span></div>
+        <div class="nav-item" data-target="notes"><span>Consultant Notes</span></div>
+      </div>
+
+      <hr style="border:none; height:1px; background:rgba(255,255,255,0.02); margin:12px 0;">
+      <div class="small muted">Quick actions</div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn" id="openAll">Open All</button>
+        <button class="btn ghost" id="exportJson">Export State</button>
+      </div>
+    </nav>
+
+    <!-- Main workspace -->
+    <main>
+      <div class="workspace" id="workspace">
+
+        <!-- Dashboard / Overview -->
+        <section class="panel" id="panel-dashboard">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h2>Dashboard</h2>
+              <div class="muted">Overview of mini apps — ideal for client demos and internal tools.</div>
+            </div>
+            <div class="muted small">Local prototype • Single-page • No backend required</div>
+          </div>
+
+          <div style="margin-top:12px" class="tools-grid">
+            <div class="panel">
+              <strong>Calculator</strong>
+              <div class="muted">Basic calculator with keyboard support.</div>
+            </div>
+            <div class="panel">
+              <strong>To-Do</strong>
+              <div class="muted">Persistent tasks with priorities and simple filtering.</div>
+            </div>
+            <div class="panel">
+              <strong>Markdown</strong>
+              <div class="muted">Live markdown editor and preview — great for proposals.</div>
+            </div>
+            <div class="panel">
+              <strong>JSON Formatter</strong>
+              <div class="muted">Paste JSON and validate/format it for reports.</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Calculator -->
+        <section class="panel" id="panel-calculator" hidden>
+          <h2>Calculator</h2>
+          <div class="muted">Keyboard and click friendly. Supports + - * / and parentheses.</div>
+          <div style="margin-top:12px">
+            <div class="calculator" id="calculator">
+              <div class="calc-display" id="calcDisplay">0</div>
+              <div class="calc-key" data-key="7">7</div>
+              <div class="calc-key" data-key="8">8</div>
+              <div class="calc-key" data-key="9">9</div>
+              <div class="calc-key operator" data-key="/">÷</div>
+              <div class="calc-key" data-key="4">4</div>
+              <div class="calc-key" data-key="5">5</div>
+              <div class="calc-key" data-key="6">6</div>
+              <div class="calc-key operator" data-key="*">×</div>
+              <div class="calc-key" data-key="1">1</div>
+              <div class="calc-key" data-key="2">2</div>
+              <div class="calc-key" data-key="3">3</div>
+              <div class="calc-key operator" data-key="-">−</div>
+              <div class="calc-key" data-key="0">0</div>
+              <div class="calc-key" data-key=".">.</div>
+              <div class="calc-key" data-key="=">=</div>
+              <div class="calc-key operator" data-key="+">+</div>
+              <div class="calc-key" data-key="(">(</div>
+              <div class="calc-key" data-key=")">)</div>
+              <div class="calc-key" data-key="clear">C</div>
+              <div class="calc-key" data-key="back">⌫</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- To-Do -->
+        <section class="panel" id="panel-todo" hidden>
+          <h2>To‑Do / Tasks</h2>
+          <div class="muted">Simple task manager. Tasks persist to localStorage and support priority tags.</div>
+          <div style="margin-top:12px; display:flex; gap:12px; align-items:center">
+            <input id="todoText" placeholder="Add a new task..." aria-label="New task">
+            <select id="todoPriority" aria-label="Priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button class="btn" id="addTodo">Add</button>
+            <div class="space"></div>
+            <select id="filterTodo">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div style="margin-top:12px" id="todoList" class="todo-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Markdown -->
+        <section class="panel" id="panel-markdown" hidden>
+          <h2>Markdown Editor</h2>
+          <div class="muted">Write notes in markdown and preview them live. Useful for client proposals and snippets.</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px">
+            <textarea id="mdInput" class="markdown-area" placeholder="# Project notes\n\nStart writing..." aria-label="Markdown input"></textarea>
+            <div class="preview" id="mdPreview" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- JSON Formatter -->
+        <section class="panel" id="panel-json" hidden>
+          <h2>JSON Formatter & Validator</h2>
+          <div class="muted">Paste JSON and get validation, pretty-print, and path finder.</div>
+          <div style="display:flex; gap:8px; margin-top:12px">
+            <textarea id="jsonInput" class="json-area" placeholder='{"example": 1}'></textarea>
+            <div style="width:360px; display:flex; flex-direction:column; gap:8px">
+              <div style="display:flex; gap:8px">
+                <button class="btn" id="formatJson">Format</button>
+                <button class="btn ghost" id="minifyJson">Minify</button>
+                <button class="btn ghost" id="clearJson">Clear</button>
+              </div>
+              <div class="preview" id="jsonOutput"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLI Playground -->
+        <section class="panel" id="panel-cli" hidden>
+          <h2>CLI Playground</h2>
+          <div class="muted">Toy command-line emulator for demos (safe: no system access). Includes simple commands: echo, time, calc, help, clear.</div>
+          <div style="margin-top:12px" class="cli">
+            <div id="cliOutput" class="cli-output" aria-live="polite">Welcome to the CLI Playground. Type <em>help</em> to list commands.</div>
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <input id="cliInput" class="cli-input" placeholder=">" aria-label="CLI input">
+              <button class="btn" id="cliSend">Run</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pomodoro -->
+        <section class="panel" id="panel-pomodoro" hidden>
+          <h2>Pomodoro Timer</h2>
+          <div class="muted">Focus timer for time-boxed work. Adjustable durations.</div>
+          <div style="display:flex; gap:12px; align-items:center; margin-top:12px">
+            <label class="small muted">Work</label>
+            <input type="number" id="pomWork" value="25" min="1" style="width:72px">
+            <label class="small muted">Break</label>
+            <input type="number" id="pomBreak" value="5" min="1" style="width:72px">
+            <button class="btn" id="startPom">Start</button>
+            <button class="btn ghost" id="stopPom">Stop</button>
+            <div class="space"></div>
+            <div id="pomStatus" class="small muted">Idle</div>
+          </div>
+        </section>
+
+        <!-- Network Tools (sim) -->
+        <section class="panel" id="panel-network" hidden>
+          <h2>Network Tools (Simulator)</h2>
+          <div class="muted">Simulated ping/traceroute demo suitable for UI mockups — does not perform real network probes.</div>
+          <div style="margin-top:12px; display:flex; gap:8px; align-items:center">
+            <input id="netHost" placeholder="example.com or 192.0.2.1">
+            <button class="btn" id="runPing">Ping</button>
+            <button class="btn ghost" id="runTrace">Traceroute</button>
+            <div class="space"></div>
+            <div id="netOutput" class="preview small" style="min-height:120px; width:360px">Output will appear here.</div>
+          </div>
+        </section>
+
+        <!-- Notes -->
+        <section class="panel" id="panel-notes" hidden>
+          <h2>Consultant Notes</h2>
+          <div class="muted">A simple notepad for client meeting minutes. Saved locally.</div>
+          <textarea id="notesArea" style="min-height:260px; width:100%; margin-top:12px" placeholder="Meeting notes..." ></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px">
+            <button class="btn" id="saveNotes">Save</button>
+            <button class="btn ghost" id="clearNotes">Clear</button>
+            <div class="space"></div>
+            <div class="muted small" id="notesSaved">Not saved</div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Right column: context & utilities -->
+    <aside class="sidebar-right">
+      <div class="card panel">
+        <strong>Session</strong>
+        <div class="muted small">Local state: stored in your browser. No data leaves your machine.</div>
+        <div style="margin-top:12px; display:flex; gap:8px; align-items:center">
+          <button class="btn ghost" id="clearLocal">Clear Storage</button>
+          <button class="btn" id="downloadState">Save .json</button>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <strong>Shortcuts</strong>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px">
+          <div class="small muted">Press <code>Ctrl</code> + <code>1</code>.. <code>9</code> to open tools</div>
+          <div class="small muted">Press <code>Esc</code> to close modals / focus</div>
+          <div class="small muted">This is a prototype — add integrations for real-world use.</div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <strong>About</strong>
+        <div class="muted small" style="margin-top:8px">Designed for IT consultants who want a quick, presentable demo or lightweight internal toolkit. Use or adapt components as needed.</div>
+      </div>
+    </aside>
+
+    <footer>
+      <div>Built with ❤️ for client demos — single file web app</div>
+      <div class="muted">Local prototype • No backend • {v:1.0.0}</div>
+    </footer>
+  </div>
+
+  <script>
+    /* ======================================================
+       App state + utilities
+       ====================================================== */
+    const state = {
+      todos: [],
+      notes: '',
+      md: '# Welcome\n\nStart typing your notes...',
+      cliHistory: [],
+      pomodoro: {running:false, timerId:null, mode:'work', remaining:0},
+    };
+
+    // Local storage keys
+    const LS_KEY = 'it_consultant_portal_v1';
+
+    function saveState(){
+      try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+      catch(e){ console.warn('Could not save state', e); }
+    }
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(LS_KEY);
+        if(raw){
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+        }
+      }catch(e){console.warn('Could not load state', e)}
+    }
+
+    // Initialize from storage
+    loadState();
+
+    /* ======================================================
+       Navigation: show/hide panels
+       ====================================================== */
+    const navList = document.getElementById('navList');
+    const navItems = Array.from(navList.querySelectorAll('.nav-item'));
+    const panels = {};
+    ['dashboard','calculator','todo','markdown','json','cli','pomodoro','network','notes'].forEach(k=>{
+      panels[k]=document.getElementById('panel-'+k);
+    });
+
+    function showPanel(key){
+      Object.values(panels).forEach(p=>p.hidden=true);
+      if(panels[key]) panels[key].hidden=false;
+      navItems.forEach(n=>n.classList.toggle('active', n.dataset.target===key));
+    }
+
+    navItems.forEach(it=>{
+      it.addEventListener('click', ()=> showPanel(it.dataset.target));
+    });
+
+    // Keyboard shortcuts 1..9
+    window.addEventListener('keydown', (e)=>{
+      if(e.ctrlKey){
+        const idx = parseInt(e.key,10);
+        if(idx>=1 && idx<=9){
+          e.preventDefault();
+          const item = navItems[idx-1];
+          if(item) item.click();
+        }
+      }
+      if(e.key==='Escape'){
+        document.activeElement.blur();
+      }
+    });
+
+    // Reset button
+    document.getElementById('resetState').addEventListener('click', ()=>{
+      localStorage.removeItem(LS_KEY);
+      location.reload();
+    });
+
+    // Export state
+    document.getElementById('exportJson').addEventListener('click', ()=>{
+      const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='portal-state.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('openAll').addEventListener('click', ()=>{
+      // open dashboard and sequentially show first three tools
+      showPanel('dashboard');
+      setTimeout(()=> showPanel('calculator'), 250);
+      setTimeout(()=> showPanel('todo'), 500);
+      setTimeout(()=> showPanel('markdown'), 750);
+    });
+
+    /* ======================================================
+       Calculator Implementation
+       ====================================================== */
+    (function(){
+      const display = document.getElementById('calcDisplay');
+      let expr = '';
+      const put = v=>{ expr += v; update() };
+      const update = ()=>{ display.textContent = expr || '0' };
+      const calcKeys = Array.from(document.querySelectorAll('#calculator .calc-key'));
+      calcKeys.forEach(k=>k.addEventListener('click', ()=> handleKey(k.dataset.key)));
+
+      function handleKey(k){
+        if(k==='clear'){ expr=''; update(); return; }
+        if(k==='back'){ expr=expr.slice(0,-1); update(); return; }
+        if(k==='='){
+          try{
+            // evaluate safely by allowing only numbers and safe operators
+            const safe = expr.replace(/[^0-9+\-*/(). %]/g,'');
+            // eslint-disable-next-line no-eval
+            const res = Function('return ('+safe+')')();
+            expr = String(res);
+            update();
+          }catch(e){ display.textContent='Error'; setTimeout(()=>update(),700); }
+          return;
+        }
+        put(k);
+      }
+
+      // keyboard bindings
+      window.addEventListener('keydown', (e)=>{
+        if(document.activeElement.tagName==='INPUT' || document.activeElement.tagName==='TEXTAREA') return;
+        const map = {
+          'Enter':'=', 'Backspace':'back','Escape':'clear'
+        };
+        if(map[e.key]){ handleKey(map[e.key]); e.preventDefault(); return; }
+        if(/^[0-9+\-*/().]$/.test(e.key)) handleKey(e.key);
+      });
+      update();
+    })();
+
+    /* ======================================================
+       To-Do Implementation
+       ====================================================== */
+    (function(){
+      const todoListEl = document.getElementById('todoList');
+      const todoText = document.getElementById('todoText');
+      const todoPriority = document.getElementById('todoPriority');
+      const addBtn = document.getElementById('addTodo');
+      const filter = document.getElementById('filterTodo');
+
+      function renderTodos(){
+        todoListEl.innerHTML='';
+        const mode = filter.value;
+        state.todos.forEach((t,idx)=>{
+          if(mode==='active' && t.done) return;
+          if(mode==='completed' && !t.done) return;
+          const item = document.createElement('div'); item.className='todo-item';
+          const chk = document.createElement('input'); chk.type='checkbox'; chk.checked=t.done; chk.className='todo-check';
+          chk.addEventListener('change', ()=>{ t.done = chk.checked; saveState(); renderTodos(); });
+          const txt = document.createElement('div'); txt.style.flex='1'; txt.textContent = t.text + ' '; txt.title = 'Priority: '+t.priority;
+          const meta = document.createElement('div'); meta.className='muted small'; meta.textContent = t.priority;
+          const del = document.createElement('button'); del.className='btn ghost'; del.textContent='Delete'; del.addEventListener('click', ()=>{ state.todos.splice(idx,1); saveState(); renderTodos(); });
+          item.appendChild(chk); item.appendChild(txt); item.appendChild(meta); item.appendChild(del);
+          todoListEl.appendChild(item);
+        });
+      }
+
+      addBtn.addEventListener('click', ()=>{
+        const t = todoText.value.trim();
+        if(!t) return;
+        state.todos.push({text:t, priority:todoPriority.value, done:false, created:Date.now()});
+        todoText.value=''; saveState(); renderTodos();
+      });
+
+      filter.addEventListener('change', renderTodos);
+      renderTodos();
+    })();
+
+    /* ======================================================
+       Markdown: lightweight rendering (no external libs)
+       ====================================================== */
+    (function(){
+      const mdInput = document.getElementById('mdInput');
+      const mdPreview = document.getElementById('mdPreview');
+
+      function render(md){
+        // minimal markdown -> html converter: headers, bold, italic, code, lists, links
+        let html = md
+          .replace(/&/g, '&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        // headers
+        html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+        html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+        html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+        // bold / italic
+        html = html.replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>');
+        html = html.replace(/\*(.*?)\*/gim, '<em>$1</em>');
+        // inline code
+        html = html.replace(/`([^`]+)`/gim, '<code>$1</code>');
+        // links
+        html = html.replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" target="_blank">$1</a>');
+        // unordered lists
+        html = html.replace(/(^|\n)\s*[-*+] (.*)/gim, '$1<li>$2</li>');
+        html = html.replace(/(<li>.*<\/li>)/gim, '<ul>$1</ul>');
+        // paragraphs
+        html = html.replace(/\n\n+/gim, '</p><p>');
+        html = '<p>'+html+'</p>';
+        // small cleanup
+        html = html.replace(/<p><\/p>/g,'');
+        return html;
+      }
+
+      mdInput.value = state.md || mdInput.value;
+      function update(){ mdPreview.innerHTML = render(mdInput.value); state.md = mdInput.value; saveState(); }
+      mdInput.addEventListener('input', update);
+      update();
+    })();
+
+    /* ======================================================
+       JSON Formatter
+       ====================================================== */
+    (function(){
+      const inEl = document.getElementById('jsonInput');
+      const outEl = document.getElementById('jsonOutput');
+      document.getElementById('formatJson').addEventListener('click', ()=>{
+        try{
+          const parsed = JSON.parse(inEl.value);
+          outEl.textContent = JSON.stringify(parsed, null, 2);
+        }catch(e){ outEl.textContent = 'Invalid JSON: '+e.message; }
+      });
+      document.getElementById('minifyJson').addEventListener('click', ()=>{
+        try{ const parsed = JSON.parse(inEl.value); inEl.value = JSON.stringify(parsed); }
+        catch(e){ outEl.textContent = 'Invalid JSON: '+e.message }
+      });
+      document.getElementById('clearJson').addEventListener('click', ()=>{ inEl.value=''; outEl.textContent=''; });
+    })();
+
+    /* ======================================================
+       CLI Playground (safe subset)
+       ====================================================== */
+    (function(){
+      const out = document.getElementById('cliOutput');
+      const input = document.getElementById('cliInput');
+      const send = document.getElementById('cliSend');
+
+      function print(text){ out.textContent += '\n'+text; out.scrollTop = out.scrollHeight; }
+      function runCmd(line){
+        const parts = line.trim().split(/\s+/);
+        const cmd = parts[0];
+        const args = parts.slice(1);
+        if(!cmd) return;
+        if(cmd==='help'){
+          print('Available commands: help, echo, time, calc, clear, history');
+        }else if(cmd==='echo'){
+          print(args.join(' '));
+        }else if(cmd==='time'){
+          print(new Date().toString());
+        }else if(cmd==='calc'){
+          try{ const res = Function('return ('+args.join(' ')+')')(); print(String(res)); }catch(e){ print('calc: error'); }
+        }else if(cmd==='clear'){
+          out.textContent='';
+        }else if(cmd==='history'){
+          print(state.cliHistory.join('\n'));
+        }else{
+          print('Unknown command: '+cmd);
+        }
+        state.cliHistory.push(line);
+        saveState();
+      }
+
+      send.addEventListener('click', ()=>{ runCmd(input.value); input.value=''; input.focus(); });
+      input.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ runCmd(input.value); input.value=''; } });
+    })();
+
+    /* ======================================================
+       Pomodoro
+       ====================================================== */
+    (function(){
+      const start = document.getElementById('startPom');
+      const stop = document.getElementById('stopPom');
+      const workEl = document.getElementById('pomWork');
+      const breakEl = document.getElementById('pomBreak');
+      const status = document.getElementById('pomStatus');
+
+      function tick(){
+        if(!state.pomodoro.running) return;
+        state.pomodoro.remaining -= 1;
+        if(state.pomodoro.remaining <= 0){
+          // switch mode
+          if(state.pomodoro.mode==='work'){
+            state.pomodoro.mode='break'; state.pomodoro.remaining = breakEl.value*60; status.textContent='Break!';
+          } else {
+            state.pomodoro.mode='work'; state.pomodoro.remaining = workEl.value*60; status.textContent='Work!';
+          }
+        }
+        const m = Math.floor(state.pomodoro.remaining/60); const s = state.pomodoro.remaining%60;
+        status.textContent = state.pomodoro.mode.toUpperCase() + ' — ' + String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+      }
+
+      start.addEventListener('click', ()=>{
+        if(state.pomodoro.running) return;
+        state.pomodoro.running = true; state.pomodoro.mode='work'; state.pomodoro.remaining = workEl.value*60;
+        state.pomodoro.timerId = setInterval(tick, 1000);
+        saveState();
+      });
+      stop.addEventListener('click', ()=>{
+        state.pomodoro.running = false; clearInterval(state.pomodoro.timerId); state.pomodoro.timerId=null; status.textContent='Stopped'; saveState();
+      });
+    })();
+
+    /* ======================================================
+       Network Tools (simulated)
+       ====================================================== */
+    (function(){
+      const out = document.getElementById('netOutput');
+      const host = document.getElementById('netHost');
+      document.getElementById('runPing').addEventListener('click', ()=>{
+        const h = host.value||'example.com'; out.textContent='Pinging '+h+' ...';
+        // simulated results
+        let r='';
+        for(let i=0;i<4;i++){
+          const ms = (20 + Math.floor(Math.random()*80));
+          r += `Reply from ${h}: time=${ms}ms\n`;
+        }
+        out.textContent = r;
+      });
+      document.getElementById('runTrace').addEventListener('click', ()=>{
+        const h = host.value||'example.com'; let r='Tracing route to '+h+' ...\n';
+        const hops = 6 + Math.floor(Math.random()*4);
+        for(let i=1;i<=hops;i++){
+          const ms = (10 + Math.floor(Math.random()*120));
+          r += `${i} 192.0.2.${i}  ${ms}ms\n`;
+        }
+        out.textContent=r;
+      });
+    })();
+
+    /* ======================================================
+       Notes & local storage helpers
+       ====================================================== */
+    (function(){
+      const notesArea = document.getElementById('notesArea');
+      const save = document.getElementById('saveNotes');
+      const clear = document.getElementById('clearNotes');
+      const status = document.getElementById('notesSaved');
+      notesArea.value = state.notes || '';
+      save.addEventListener('click', ()=>{ state.notes = notesArea.value; saveState(); status.textContent='Saved '+(new Date()).toLocaleString(); });
+      clear.addEventListener('click', ()=>{ notesArea.value=''; state.notes=''; saveState(); status.textContent='Cleared'; });
+    })();
+
+    /* ======================================================
+       Misc: clear storage / download state
+       ====================================================== */
+    document.getElementById('clearLocal').addEventListener('click', ()=>{ localStorage.removeItem(LS_KEY); alert('Local storage cleared — reload to reset.'); });
+    document.getElementById('downloadState').addEventListener('click', ()=>{
+      const blob = new Blob([JSON.stringify(state)], {type:'application/json'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='portal-state.json'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    // Restore UI panel if possible
+    showPanel('dashboard');
+  </script>
+</body>
+</html>
